@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>福愿 · 技术支持</title>
+<meta name="description" content="福愿 iOS 使用帮助、存档恢复与开发者联系方式。">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#e3eee4,transparent 60%),#fbf7ed;color:#243d37;font:16px/1.75 system-ui,"PingFang SC",sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:clamp(36px,9vh,92px) 24px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:36px}
+img{border-radius:23%;box-shadow:0 5px 16px #264e391a}
+h1,h2{font-family:"Songti SC",serif;margin:0}
+h1{font-size:clamp(23px,5vw,32px);letter-spacing:.05em}
+h2{font-size:21px;margin-bottom:10px}
+details{border-bottom:1px solid #244b3926}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px system-ui;color:#417367}
+details[open] summary:after{content:"−"}
+p{color:#51645d;margin:0 0 18px}
+footer{margin-top:38px}
+a{color:#18594e;text-underline-offset:4px;overflow-wrap:anywhere}
+footer p{font-size:15px;margin-top:12px}
+button{cursor:pointer;border:1px solid #356c5c;border-radius:24px;padding:9px 15px;background:transparent;font:inherit;font-size:14px;color:#18594e}
+button:hover{background:#e0ece5}
+address{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-style:normal}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt="" width="66" height="66"><h1>福愿 · 技术支持</h1></header>
+<h2>常见问题</h2>
+<details><summary>换手机时怎么保留心愿和日札？</summary>
+<p>在旧手机打开「福录 → 设置 → 导出 JSON」，把文件安全地传到新手机。在新手机的「福录 → 设置」选择「导入备份」。导入会替换当前记录，请先备份新手机上的内容。确认迁移成功后再清理旧设备。</p></details>
+<details><summary>误导入或重置了存档，能撤销吗？</summary>
+<p>请先暂停导入和重置。在「福录 → 设置」中，如果能看到「返回上次导入或重置前」，点按并确认即可恢复。清除本机恢复副本后，这个选项会消失。</p></details>
+<details><summary>福愿打不开存档怎么办？</summary>
+<p>请先保留应用，避免卸载造成记录丢失。在恢复页面点「重新读取」。若仍打不开，可选择「恢复上次有效存档」（如有），或导入此前保存的备份。</p></details>
+<details><summary>摇动手机没有反应，怎么抽签？</summary>
+<p>打开「每日一签」，轻点签筒即可。如果今天已抽过签，请点「待处理日签」或「查看今日签」。</p></details>
+<details><summary>如何关闭动画和音效？</summary>
+<p>进入「福录 → 设置」，开启「减少动态效果」即可让神像和背景保持静止。声音可单独通过「本机音效」关闭。</p></details>
+<footer>
+<h2>联系开发者</h2>
+<address><a href="mailto:qijinwu1230@gmail.com?subject=福愿使用反馈">qijinwu1230@gmail.com</a><button type="button" hidden aria-live="polite">复制邮箱</button></address>
+<p>来信时请注明设备型号、iOS 版本和遇到问题的步骤。请勿附上备份文件、心愿或日札原文。</p>
+</footer>
+</main>
+<script>
+const button=document.querySelector('button'), email=document.querySelector('a');
+if(navigator.clipboard){
+  button.hidden=false;
+  button.onclick=async()=>{
+    try{await navigator.clipboard.writeText(email.textContent);button.textContent='已复制'}
+    catch{const range=document.createRange();range.selectNodeContents(email);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='请手动复制'}
+    setTimeout(()=>button.textContent='复制邮箱',2500)
+  }
+}
+</script>
+</body>
+</html>
