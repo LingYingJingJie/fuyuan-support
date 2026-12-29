@@ -47,10 +47,11 @@ address{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-style:norma
 <h2>联系开发者</h2>
 <address><a href="mailto:qijinwu1230@gmail.com?subject=福愿使用反馈">qijinwu1230@gmail.com</a><button type="button" hidden aria-live="polite">复制邮箱</button></address>
 <p>来信时请注明设备型号、iOS 版本和遇到问题的步骤。请勿附上备份文件、心愿或日札原文。</p>
+<a href="./privacy.html">隐私政策</a>
 </footer>
 </main>
 <script>
-const button=document.querySelector('button'), email=document.querySelector('a');
+const button=document.querySelector('button'), email=document.querySelector('address a');
 if(navigator.clipboard){
   button.hidden=false;
   button.onclick=async()=>{
